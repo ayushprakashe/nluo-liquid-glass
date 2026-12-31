@@ -1,0 +1,162 @@
+:root {
+  /* Classic Academic Archival Palette */
+  --bg: #f6f3ec;
+  --bg-elevated: #fbf9f4;
+  --bg-subtle: #ede8dd;
+  --bg-dark: #141413;
+  --fg: #141413;
+  --fg-muted: #5d5952;
+  --fg-soft: #858077;
+  --border: rgba(20, 20, 19, 0.12);
+  --border-strong: rgba(20, 20, 19, 0.24);
+
+  /* NLUO Official Accent (disciplined usage) */
+  --crimson: #b32026;
+  --crimson-deep: #8c161b;
+  --crimson-soft: rgba(179, 32, 38, 0.08);
+  --navy: #14274e;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Motion Easings (MotionSites Craft) */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-state: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout Rhythm */
+  --max-w: 1360px;
+  --gutter: clamp(20px, 4.5vw, 64px);
+
+  /* ---- Aliases used by main.css ---- */
+  --clr-paper: #f6f3ec;
+  --clr-ink: #141413;
+  --clr-dark: #141413;
+  --clr-crimson: #b32026;
+  --clr-muted: #5d5952;
+  --ff-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --ff-ui: 'Inter', system-ui, -apple-system, sans-serif;
+  --ff-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Spacing scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 16px;
+  --sp-4: 24px;
+  --sp-5: 40px;
+  --sp-6: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: rgba(179, 32, 38, 0.18);
+  color: var(--fg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+}
+
+/* Subtle paper grain overlay */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Staggered blur-rise entrance (MotionSites fail-safe) */
+@keyframes blurRise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 24px));
+    filter: blur(var(--blur, 10px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 18px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.in-blur {
+  animation: blurRise 1s var(--ease-out-expo) var(--d, 0ms) both;
+}
+
+.in-fade {
+  animation: fadeRise 0.85s var(--ease-out-expo) var(--d, 0ms) both;
+}
+
+.in-down {
+  animation: fadeDown 0.75s var(--ease-out-expo) var(--d, 0ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .in-blur,
+  .in-fade,
+  .in-down {
+    animation: none !important;
+  }
+}
