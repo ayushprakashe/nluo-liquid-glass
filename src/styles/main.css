@@ -262,6 +262,14 @@ main { position: relative; z-index: 1; }
   border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 999px;
   flex-shrink: 0;
+  transition: transform 0.25s var(--ease-out), background 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+}
+.nav__burger:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: scale(1.05);
+}
+.nav__burger:active {
+  transform: scale(0.95);
 }
 .nav__burger span {
   display: block;
@@ -269,24 +277,81 @@ main { position: relative; z-index: 1; }
   height: 2px;
   background: var(--clr-ink);
   border-radius: 2px;
+  transform-origin: center;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background 0.25s ease;
+}
+.nav__burger.is-open {
+  background: rgba(179, 32, 38, 0.12);
+  border-color: rgba(179, 32, 38, 0.35);
+}
+.nav__burger.is-open span {
+  background: var(--clr-crimson);
+}
+.nav__burger.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav__burger.is-open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.nav__burger.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Mobile & Tablet Drawer */
+/* Mobile & Tablet Animated Liquid Glass Drawer */
 .nav__drawer {
-  display: none;
   position: fixed;
   inset: 0;
-  background: rgba(246, 243, 236, 0.90);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  display: flex;
+  background: rgba(246, 243, 236, 0.92);
+  backdrop-filter: blur(0px) saturate(140%);
+  -webkit-backdrop-filter: blur(0px) saturate(140%);
   z-index: 1200;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 12px;
   padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-16px) scale(0.985);
+  transition:
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.36s;
 }
-.nav__drawer--open { display: flex; }
+.nav__drawer--open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  transition:
+    opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+.nav__drawer-item {
+  opacity: 0;
+  transform: translateY(20px);
+  filter: blur(6px);
+  transition:
+    opacity 0.28s ease,
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.22s var(--ease-out);
+  transition-delay: 0ms;
+}
+.nav__drawer--open .nav__drawer-item {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+  transition-delay: var(--stagger, 80ms);
+}
 .nav__drawer .nav__link {
   font-family: var(--ff-serif);
   font-size: clamp(26px, 5vw, 34px);
@@ -308,12 +373,24 @@ main { position: relative; z-index: 1; }
   justify-content: center;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.85);
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.84);
   box-shadow: 0 8px 20px -10px rgba(20, 20, 19, 0.25);
   font-size: 20px;
   cursor: pointer;
   color: var(--clr-ink);
   line-height: 1;
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.8);
+  transition: opacity 0.28s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+}
+.nav__drawer--open .nav__drawer-close {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+  transition-delay: 80ms;
+}
+.nav__drawer-close:hover {
+  background: #fff;
+  transform: rotate(90deg) scale(1.06);
 }
 
 /* Compact desktop / landscape tablet: keep all links crisp with zero clipping */
