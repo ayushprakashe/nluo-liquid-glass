@@ -15,7 +15,7 @@ export function Leadership() {
           ${LEADERSHIP.map(l => html`
             <a
               key=${l.role}
-              href="https://nluo.ac.in/about/"
+              href=${l.url}
               target="_blank"
               rel="noopener noreferrer"
               class="leadership-cell"

@@ -29,9 +29,9 @@ export const UNIVERSITY = {
 
 export const HERO_METRICS = [
   { value: 2008, suffix: '', label: 'Act 4 of 2008 · Est.', href: 'https://nluo.ac.in/about/' },
-  { value: 50, suffix: ' Acres', label: 'Kathajodi River Campus', href: '#about' },
-  { value: 21, suffix: '', label: 'Research Centres', href: '#research' },
-  { value: 15, suffix: 'th', label: 'NIRF Law Ranking', href: 'https://nluo.ac.in/about/' }
+  { value: 50, suffix: ' Acres', label: 'Kathajodi River Campus', href: 'https://nluo.ac.in/our-campus/' },
+  { value: 21, suffix: '', label: 'Research Centres', href: 'https://nluo.ac.in/centres/' },
+  { value: 15, suffix: 'th', label: 'NIRF Law Ranking', href: 'https://nluo.ac.in/nirf/' }
 ];
 
 export const TREATISE_VOLUMES = [
@@ -258,7 +258,7 @@ export const PROGRAMMES = [
     duration: 'Modular · ABC / NAD',
     intake: 'Rolling Cohorts',
     pathway: 'Academic Bank of Credits',
-    url: 'https://nluo.ac.in/centres/',
+    url: 'https://nluo.ac.in/academic-programme-category/pg-diploma-programmes/',
     description:
       'Focused intensive courses including IPR & Technology Law and India’s New Criminal Laws alongside accredited PG Diploma programmes.'
   }
@@ -318,7 +318,7 @@ export const PILLARS_3D = [
       'Residential hostels, football & cricket grounds, indoor sports complex, and food court.'
     ],
     accent: 'rgba(30, 58, 52, 0.90)',
-    url: 'https://nluo.ac.in/about/',
+    url: 'https://nluo.ac.in/our-campus/',
     urlLabel: 'Explore Campus ↗',
     logo: './assets/logos/uba.png'
   }
@@ -480,28 +480,28 @@ export const NOTICES = [
     category: 'Conclave',
     title: '3rd GAJE – NLUO Mediation and Negotiation Conclave, 2027',
     detail: 'Official call and schedule notification for clinical legal educators and ADR scholars.',
-    url: 'https://nluo.ac.in/centre/nluo-centre-for-mediation-and-negotiation/'
+    url: 'https://nluo.ac.in/news/3rd-gaje-nluo-mediation-and-negotiation-conclave-2027/'
   },
   {
     date: '23–24 JAN 2027',
     category: 'National Conference',
     title: "50 Years of Constitutional Dissent: Revisiting Justice H.R. Khanna's Legacy",
     detail: 'Two-day national academic symposium examining constitutional conscience and judicial review.',
-    url: 'https://nluo.ac.in/'
+    url: 'https://nluo.ac.in/news/national-conference-on-50-years-of-constitutional-dissent-revisiting-justice-h-r-khannas-legacy/'
   },
   {
     date: '26 NOV 2026',
     category: 'Credit Course',
     title: 'Single Credit Course on New Criminal Laws in India & IPR/Tech Law',
     detail: 'Intensive credit offerings hosted by NLUO faculty and IPAAC (Nov–Dec 2026).',
-    url: 'https://nluo.ac.in/news/single-credit-course-on-ipr-and-technology-law-from-nov-7th-dec-27-2026-organised-by-ipaac-nlu-odisha-intellectual-property-analysis-and-advocacy-centre-ipaac-t-national-law-university-odisha-nluo/'
+    url: 'https://nluo.ac.in/news/single-credit-course-on-new-criminal-laws-in-india-a-comprehensive-study-of-the-three-criminal-laws/'
   },
   {
     date: '17 NOV 2026',
     category: 'Publication',
     title: 'NLUO–CRY Roundtable & Journal on the Rights of the Child (Vol. VII, Issue II)',
     detail: 'Deliberations on Mental Health and Children in a Post-Pandemic World.',
-    url: 'https://nluo.ac.in/centre/centre-for-child-rights-ccr/'
+    url: 'https://nluo.ac.in/news/nluo-cry-co-hosted-round-table-on-mental-health-and-children-in-a-post-pandemic-world/'
   },
   {
     date: 'ADMISSIONS 2027–29',
@@ -513,19 +513,19 @@ export const NOTICES = [
 ];
 
 export const LEADERSHIP = [
-  { role: 'Visitor', name: "Hon'ble Mr. Justice Dipankar Datta", note: 'Judge, Supreme Court of India' },
-  { role: 'Chancellor', name: "Hon'ble Mr. Justice Harish Tandon", note: 'Chief Justice, High Court of Orissa' },
-  { role: 'Vice-Chancellor', name: 'Prof. (Dr.) K. Vidyullatha Reddy', note: 'Academic & Institutional Head' },
-  { role: 'Registrar', name: 'Prof. (Dr.) Rangin P. Tripathy', note: 'University Administration' }
+  { role: 'Visitor', name: "Hon'ble Mr. Justice Dipankar Datta", note: 'Judge, Supreme Court of India', url: 'https://nluo.ac.in/visitor/' },
+  { role: 'Chancellor', name: "Hon'ble Mr. Justice Harish Tandon", note: 'Chief Justice, High Court of Orissa', url: 'https://nluo.ac.in/chancellor/' },
+  { role: 'Vice-Chancellor', name: 'Prof. (Dr.) K. Vidyullatha Reddy', note: 'Academic & Institutional Head', url: 'https://nluo.ac.in/vice-chancellor/' },
+  { role: 'Registrar', name: 'Prof. (Dr.) Rangin P. Tripathy', note: 'University Administration', url: 'https://nluo.ac.in/registrar-2/' }
 ];
 
 export const ACCREDITATIONS = [
-  'NAAC Accredited',
-  'UGC Section 12(B)',
-  'Bar Council of India (BCI)',
-  'NIRF Law Rank #15',
-  'UGC–INFLIBNET Member',
-  'National Knowledge Network'
+  { label: 'NAAC Accredited', url: 'https://nluo.ac.in/naac-ssr-aqar/' },
+  { label: 'UGC Section 12(B)', url: 'https://www.ugc.gov.in/' },
+  { label: 'Bar Council of India (BCI)', url: 'https://www.barcouncilofindia.org/' },
+  { label: 'NIRF Law Rank #15', url: 'https://nluo.ac.in/nirf/' },
+  { label: 'UGC–INFLIBNET Member', url: 'https://www.inflibnet.ac.in/' },
+  { label: 'National Knowledge Network', url: 'https://nkn.gov.in/' }
 ];
 
 export const PARTNER_LOGOS = [

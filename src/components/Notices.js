@@ -14,8 +14,8 @@ export function Notices() {
         <div class="notices-panel reveal delay-2">
           <div class="notices-header">
             <h3>Official Bulletin Board</h3>
-            <a href=${UNIVERSITY.officialUrl} target="_blank" rel="noopener noreferrer" class="notices-all">
-              Official Portal ↗
+            <a href="https://nluo.ac.in/news/" target="_blank" rel="noopener noreferrer" class="notices-all">
+              Official News Portal ↗
             </a>
           </div>
           ${NOTICES.map((n, i) => html`

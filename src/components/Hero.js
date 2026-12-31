@@ -8,10 +8,10 @@ const html = htm.bind(React.createElement);
 const HEADLINE_WORDS_1 = ['Where', 'Justice', 'Finds', 'Its', 'Voice'];
 const HEADLINE_WORDS_2 = ['Through', 'Law', '&', 'Truth'];
 const ACCREDITATION_CHIPS = [
-  { label: 'NAAC Accredited', href: 'https://nluo.ac.in/about/' },
-  { label: 'UGC 12(B)', href: 'https://nluo.ac.in/about/' },
-  { label: 'BCI Affiliated', href: 'https://nluo.ac.in/about/' },
-  { label: 'NIRF #15 Law', href: 'https://nluo.ac.in/about/' },
+  { label: 'NAAC Accredited', href: 'https://nluo.ac.in/naac-ssr-aqar/' },
+  { label: 'UGC 12(B)', href: 'https://www.ugc.gov.in/' },
+  { label: 'BCI Affiliated', href: 'https://www.barcouncilofindia.org/' },
+  { label: 'NIRF #15 Law', href: 'https://nluo.ac.in/nirf/' },
 ];
 
 export function Hero() {

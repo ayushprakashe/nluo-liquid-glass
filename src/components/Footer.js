@@ -91,13 +91,13 @@ export function Footer() {
         <div class="footer__badges">
           ${ACCREDITATIONS.map(a => html`
             <a
-              key=${a}
-              href="https://nluo.ac.in/about/"
+              key=${a.label}
+              href=${a.url}
               target="_blank"
               rel="noopener noreferrer"
               class="footer__badge"
             >
-              ${a}
+              ${a.label}
             </a>`)}
         </div>
 
