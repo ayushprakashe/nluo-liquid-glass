@@ -766,15 +766,19 @@ main { position: relative; z-index: 1; }
 .pillars-wrap { background: transparent; }
 .pillars-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--sp-4);
   perspective: 1000px;
+  align-items: stretch;
+}
+.pillar-slot {
+  height: 510px;
 }
 .pillar-front {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 28px;
+  padding: 26px;
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.72), rgba(246, 243, 236, 0.48));
   backdrop-filter: blur(22px) saturate(185%);
   -webkit-backdrop-filter: blur(22px) saturate(185%);
@@ -784,7 +788,7 @@ main { position: relative; z-index: 1; }
 .pillar-back {
   display: flex;
   flex-direction: column;
-  padding: 28px;
+  padding: 26px;
   backdrop-filter: blur(22px) saturate(180%);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
@@ -826,14 +830,14 @@ main { position: relative; z-index: 1; }
 .pillar-back-eyebrow { color: rgba(246, 243, 236, 0.78); margin-bottom: 10px; }
 .pillar-title {
   font-family: var(--ff-serif);
-  font-size: 25px;
+  font-size: 24px;
   font-weight: 600;
-  line-height: 1.2;
-  margin-bottom: 14px;
+  line-height: 1.18;
+  margin-bottom: 12px;
 }
 .pillar-stat {
   font-family: var(--ff-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -843,12 +847,12 @@ main { position: relative; z-index: 1; }
   border: 1px solid rgba(255, 255, 255, 0.8);
   background: rgba(255, 255, 255, 0.62);
   align-self: flex-start;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 .pillar-summary {
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--clr-muted);
-  line-height: 1.6;
+  line-height: 1.58;
   flex-grow: 1;
 }
 .pillar-hint {
@@ -857,18 +861,20 @@ main { position: relative; z-index: 1; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--clr-crimson);
-  margin-top: 16px;
+  margin-top: auto;
+  padding-top: 16px;
 }
 .pillar-back-title {
   font-family: var(--ff-serif);
-  font-size: 23px;
+  font-size: 22px;
   font-weight: 500;
-  margin-bottom: 16px;
+  line-height: 1.2;
+  margin-bottom: 14px;
   border-bottom: 1px solid rgba(246, 243, 236, 0.25);
-  padding-bottom: 12px;
+  padding-bottom: 10px;
 }
-.pillar-back ul { display: flex; flex-direction: column; gap: 12px; }
-.pillar-back li { font-size: 13.5px; padding-left: 18px; position: relative; line-height: 1.5; color: rgba(246, 243, 236, 0.94); }
+.pillar-back ul { display: flex; flex-direction: column; gap: 11px; flex-grow: 1; }
+.pillar-back li { font-size: 13px; padding-left: 18px; position: relative; line-height: 1.48; color: rgba(246, 243, 236, 0.94); }
 .pillar-back li::before { content: '→'; position: absolute; left: 0; opacity: 0.78; }
 .pillar-back-actions {
   display: flex;
@@ -903,21 +909,25 @@ main { position: relative; z-index: 1; }
   transform: translateY(-1px);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .pillars-grid { grid-template-columns: 1fr; }
+  .pillar-slot { height: 470px; }
 }
 
 /* ================================================================
-   PROGRAMMES — Liquid Glass SpotlightCards
+   PROGRAMMES — Liquid Glass SpotlightCards (Evenly Aligned Grid)
    ================================================================ */
 .programmes-wrap { background: transparent; }
 .programmes-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--sp-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: 20px;
 }
 .prog-card-link {
-  display: block;
+  display: flex;
+  height: 100%;
   text-decoration: none;
   color: inherit;
   border-radius: 22px;
@@ -927,11 +937,13 @@ main { position: relative; z-index: 1; }
   outline-offset: 4px;
 }
 .prog-card {
+  width: 100%;
+  height: 100%;
   padding: 28px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  min-height: 230px;
+  min-height: 290px;
   border-radius: 22px;
   background: linear-gradient(150deg, rgba(255, 255, 255, 0.66), rgba(246, 243, 236, 0.42)) !important;
   backdrop-filter: blur(22px) saturate(185%);
@@ -957,9 +969,12 @@ main { position: relative; z-index: 1; }
 }
 .prog-title {
   font-family: var(--ff-serif);
-  font-size: clamp(20px, 2vw, 25px);
+  font-size: clamp(21px, 2vw, 25px);
   font-weight: 600;
   line-height: 1.2;
+  min-height: 2.4em;
+  display: flex;
+  align-items: flex-start;
 }
 .prog-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .prog-chip {

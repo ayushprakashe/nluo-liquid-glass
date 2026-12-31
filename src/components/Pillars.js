@@ -58,11 +58,11 @@ export function Pillars() {
         </p>
         <div class="pillars-grid">
           ${PILLARS_3D.map((p, i) => html`
-            <div key=${p.id} class="reveal delay-${i + 1}" style=${{ height: '430px' }}>
+            <div key=${p.id} class="pillar-slot reveal delay-${i + 1}">
               <${TiltedCard}
-                containerHeight="430px"
+                containerHeight="100%"
                 containerWidth="100%"
-                imageHeight="430px"
+                imageHeight="100%"
                 imageWidth="100%"
                 captionText=${p.caption}
                 showTooltip=${false}
