@@ -144,19 +144,19 @@ main { position: relative; z-index: 1; }
 }
 
 /* ================================================================
-   NAV — Floating Liquid Glass Pill
+   NAV — Floating Liquid Glass Pill (All Viewports Safe)
    ================================================================ */
 .nav {
   position: fixed;
-  top: 18px;
+  top: clamp(10px, 2vw, 18px);
   left: 50%;
   transform: translateX(-50%);
-  width: min(calc(100% - 36px), 1140px);
+  width: min(calc(100% - 24px), 1160px);
   display: flex;
   align-items: center;
-  gap: var(--sp-2);
-  padding: 9px 14px 9px 14px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.68), rgba(246, 243, 236, 0.46));
+  gap: 8px;
+  padding: 8px 12px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(246, 243, 236, 0.50));
   backdrop-filter: blur(24px) saturate(190%);
   -webkit-backdrop-filter: blur(24px) saturate(190%);
   border: 1px solid rgba(255, 255, 255, 0.78);
@@ -166,10 +166,10 @@ main { position: relative; z-index: 1; }
     0 10px 34px -14px rgba(20, 20, 19, 0.16);
   border-radius: 100px;
   z-index: 1000;
-  transition: box-shadow 0.3s var(--ease-out), background 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+  transition: box-shadow 0.3s var(--ease-out), background 0.3s var(--ease-out);
 }
 .nav--scrolled {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.80), rgba(246, 243, 236, 0.62));
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(246, 243, 236, 0.68));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
     inset 0 -1px 0 rgba(20, 20, 19, 0.08),
@@ -184,7 +184,7 @@ main { position: relative; z-index: 1; }
   transition: transform 0.2s var(--ease-out);
 }
 .nav__brand:hover { transform: translateY(-1px); }
-.nav__brand-text { display: flex; flex-direction: column; }
+.nav__brand-text { display: flex; flex-direction: column; min-width: 0; }
 .nav__brand-title {
   font-family: var(--ff-serif);
   font-size: 18px;
@@ -192,27 +192,31 @@ main { position: relative; z-index: 1; }
   letter-spacing: 0.04em;
   line-height: 1.05;
   color: var(--clr-ink);
+  white-space: nowrap;
 }
 .nav__brand-sub {
   font-family: var(--ff-mono);
   font-size: 9px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--clr-muted);
   line-height: 1.2;
+  white-space: nowrap;
 }
 .nav__links {
   display: flex;
   align-items: center;
   gap: 2px;
+  flex-shrink: 1;
 }
 .nav__link {
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.01em;
-  padding: 7px 14px;
+  padding: 7px 12px;
   border-radius: 100px;
   color: var(--clr-ink);
+  white-space: nowrap;
   transition: background 0.22s var(--ease-out), color 0.22s var(--ease-out), transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
 }
 .nav__link:hover {
@@ -223,12 +227,13 @@ main { position: relative; z-index: 1; }
 .nav__cta {
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  padding: 9px 20px;
+  letter-spacing: 0.03em;
+  padding: 9px 18px;
   border-radius: 100px;
   background: linear-gradient(145deg, #c62a31, #99181e);
   color: #fff;
-  margin-left: 8px;
+  margin-left: 4px;
+  white-space: nowrap;
   border: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
@@ -246,58 +251,64 @@ main { position: relative; z-index: 1; }
 .nav__burger {
   display: none;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 5px;
-  padding: 8px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 999px;
-  margin-left: auto;
+  flex-shrink: 0;
 }
 .nav__burger span {
   display: block;
-  width: 20px;
+  width: 18px;
   height: 2px;
   background: var(--clr-ink);
   border-radius: 2px;
 }
 
-/* Mobile drawer */
+/* Mobile & Tablet Drawer */
 .nav__drawer {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(246, 243, 236, 0.82);
+  background: rgba(246, 243, 236, 0.90);
   backdrop-filter: blur(28px) saturate(180%);
   -webkit-backdrop-filter: blur(28px) saturate(180%);
   z-index: 1200;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--sp-3);
+  gap: 12px;
+  padding: 24px;
 }
 .nav__drawer--open { display: flex; }
 .nav__drawer .nav__link {
   font-family: var(--ff-serif);
-  font-size: 30px;
+  font-size: clamp(26px, 5vw, 34px);
   font-weight: 500;
+  padding: 10px 24px;
 }
 .nav__drawer .nav__cta {
   display: inline-flex;
-  font-size: 16px;
+  font-size: 15px;
   padding: 14px 32px;
-  margin: var(--sp-2) 0 0;
+  margin: 12px 0 0;
 }
 .nav__drawer-close {
   position: absolute;
-  top: 24px; right: 24px;
+  top: 20px; right: 20px;
   width: 44px; height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.85);
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.82);
   box-shadow: 0 8px 20px -10px rgba(20, 20, 19, 0.25);
   font-size: 20px;
   cursor: pointer;
@@ -305,7 +316,15 @@ main { position: relative; z-index: 1; }
   line-height: 1;
 }
 
-@media (max-width: 768px) {
+/* Compact desktop / landscape tablet: keep all links crisp with zero clipping */
+@media (max-width: 1100px) {
+  .nav__brand-sub { display: none; }
+  .nav__link { padding: 7px 10px; font-size: 12.5px; }
+  .nav__cta { padding: 8px 14px; font-size: 11.5px; }
+}
+
+/* Portrait tablets & mobile phones: switch cleanly to hamburger drawer */
+@media (max-width: 860px) {
   .nav__links { display: none; }
   .nav__cta { display: none; }
   .nav__burger { display: flex; }
@@ -611,19 +630,57 @@ main { position: relative; z-index: 1; }
   filter: brightness(1.07);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .hero {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto;
+    min-height: auto;
     padding-top: 84px;
   }
+  .hero__copy {
+    padding: 28px clamp(16px, 5vw, 48px) 20px;
+  }
   .hero__canvas-col {
-    min-height: 44vh;
-    padding: 0 16px 24px;
+    min-height: 46vh;
+    padding: 0 clamp(12px, 4vw, 32px) 36px;
     order: 2;
   }
-  #book-canvas { min-height: 36vh; }
-  .hero__treatise-plaque { margin-top: -12px; width: 100%; }
+  #book-canvas {
+    min-height: 360px;
+    height: clamp(320px, 46vw, 460px);
+    max-height: none;
+  }
+  .hero__treatise-plaque {
+    margin-top: 8px;
+    width: min(560px, 100%);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__headline {
+    font-size: clamp(34px, 10vw, 46px);
+  }
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero__actions .btn {
+    justify-content: center;
+    width: 100%;
+  }
+  .hero__chips {
+    margin-top: 24px;
+  }
+  .hero__plaque-top {
+    align-items: flex-start;
+  }
+  .hero__plaque-title {
+    font-size: 18px;
+  }
+  #book-canvas {
+    min-height: 260px;
+    height: 280px;
+  }
 }
 
 /* ================================================================
@@ -976,7 +1033,13 @@ main { position: relative; z-index: 1; }
   display: flex;
   align-items: flex-start;
 }
-.prog-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.prog-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 6px;
+  min-height: 56px;
+}
 .prog-chip {
   font-family: var(--ff-mono);
   font-size: 10px;
@@ -1059,10 +1122,13 @@ main { position: relative; z-index: 1; }
 }
 .research-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
   gap: 18px;
 }
 .research-card {
+  height: 100%;
   padding: 22px;
   border-radius: 20px;
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.68), rgba(246, 243, 236, 0.44));
@@ -1253,10 +1319,13 @@ main { position: relative; z-index: 1; }
 .leadership-wrap .section__title { color: var(--clr-paper); }
 .leadership-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
   gap: 14px;
 }
 .leadership-cell {
+  height: 100%;
   padding: 26px 22px;
   border-radius: 20px;
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));

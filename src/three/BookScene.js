@@ -268,9 +268,14 @@ export class BookScene {
 
   _updateCameraFraming(W, H) {
     const aspect = W / Math.max(1, H);
-    const zoomOut = aspect < 1.0 ? 1.0 / Math.max(0.74, aspect) : 1.0;
-    this.camera.position.set(2.55 * zoomOut, 1.5 * zoomOut, 7.65 * zoomOut);
-    this.camera.lookAt(-0.08, 0.02, 0);
+    const vFov = THREE.MathUtils.degToRad(this.camera.fov);
+    const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
+    // Fit the full 12-book angled shelf (~5.2w × 2.2h) with generous margins on every aspect ratio
+    const distW = 2.75 / Math.max(0.08, Math.tan(hFov / 2));
+    const distH = 1.48 / Math.max(0.08, Math.tan(vFov / 2));
+    const dist = Math.max(7.6, distW, distH);
+    this.camera.position.set(dist * 0.28, dist * 0.17, dist);
+    this.camera.lookAt(0.0, 0.02, 0);
   }
 
   _resize() {
