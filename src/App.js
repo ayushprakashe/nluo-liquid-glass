@@ -5,6 +5,7 @@ import { Nav } from './components/Nav.js';
 import { Hero } from './components/Hero.js';
 import { MetricStrip } from './components/MetricStrip.js';
 import { Manifesto } from './components/Manifesto.js';
+import { CampusGallery } from './components/CampusGallery.js';
 import { Pillars } from './components/Pillars.js';
 import { Programmes } from './components/Programmes.js';
 import { Research } from './components/Research.js';
@@ -28,6 +29,7 @@ export function App() {
         <${Hero} />
         <${MetricStrip} />
         <${Manifesto} />
+        <${CampusGallery} />
         <${Pillars} />
         <${Programmes} />
         <${Research} />

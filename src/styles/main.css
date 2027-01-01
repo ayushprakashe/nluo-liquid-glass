@@ -420,6 +420,18 @@ main { position: relative; z-index: 1; }
   position: relative;
   overflow: hidden;
 }
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(246, 243, 236, 0.78) 0%, rgba(246, 243, 236, 0.86) 62%, rgba(246, 243, 236, 0.96) 100%),
+    url('../../assets/campus/main-gate.jpg') center 58% / cover no-repeat;
+  opacity: 0.42;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero > * { position: relative; z-index: 1; }
 .hero__copy {
   display: flex;
   flex-direction: column;
@@ -892,6 +904,184 @@ main { position: relative; z-index: 1; }
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: rgba(246, 243, 236, 0.55);
+}
+
+/* ================================================================
+   CAMPUS GALLERY — Official Main Entry Gate & Campus Showcase
+   ================================================================ */
+.campus-wrap { background: transparent; }
+.campus-hero-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(280px, 42vw, 480px);
+  border-radius: 26px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 22px 52px -22px rgba(20, 20, 19, 0.28);
+  transition: transform 0.34s var(--ease-out), box-shadow 0.34s var(--ease-out);
+}
+.campus-hero-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 64px -22px rgba(20, 20, 19, 0.36);
+}
+.campus-hero-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.campus-hero-card:hover img {
+  transform: scale(1.04);
+}
+.campus-hero-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(12, 13, 18, 0.82) 0%,
+    rgba(12, 13, 18, 0.32) 45%,
+    rgba(12, 13, 18, 0.05) 100%
+  );
+  pointer-events: none;
+}
+.campus-hero-card__caption {
+  position: absolute;
+  left: clamp(18px, 3vw, 34px);
+  right: clamp(18px, 3vw, 34px);
+  bottom: clamp(18px, 3vw, 30px);
+  max-width: 560px;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(20, 20, 19, 0.42));
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #f6f3ec;
+  z-index: 2;
+}
+.campus-caption__eyebrow {
+  display: block;
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(246, 243, 236, 0.78);
+  margin-bottom: 6px;
+}
+.campus-caption__title {
+  font-family: var(--ff-serif);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 6px;
+  color: #fff;
+}
+.campus-caption__text {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(246, 243, 236, 0.88);
+  margin-bottom: 10px;
+}
+.campus-caption__link {
+  font-family: var(--ff-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  padding-bottom: 2px;
+}
+.campus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: 20px;
+}
+.campus-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.72), rgba(246, 243, 236, 0.48));
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 12px 32px -18px rgba(20, 20, 19, 0.18);
+  transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out);
+}
+.campus-card:hover {
+  transform: translateY(-4px);
+  box-shadow: inset 0 1px 0 #fff, 0 22px 44px -18px rgba(20, 20, 19, 0.24);
+}
+.campus-card__media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.campus-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.campus-card:hover .campus-card__media img {
+  transform: scale(1.06);
+}
+.campus-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 22px 22px;
+  flex-grow: 1;
+}
+.campus-card__eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clr-crimson);
+}
+.campus-card__title {
+  font-family: var(--ff-serif);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--clr-ink);
+}
+.campus-card__text {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--clr-muted);
+  flex-grow: 1;
+}
+.campus-card__link {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clr-crimson);
+  margin-top: 4px;
+  transition: transform 0.2s var(--ease-out);
+}
+.campus-card:hover .campus-card__link { transform: translateX(3px); }
+
+@media (max-width: 960px) {
+  .campus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .campus-grid { grid-template-columns: 1fr; }
+  .campus-hero-card { height: 340px; }
+  .campus-hero-card__caption { padding: 14px 16px; }
 }
 
 /* ================================================================
